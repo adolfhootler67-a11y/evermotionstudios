@@ -13,6 +13,7 @@ import {
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { projects } from "@/lib/site-data";
 import { useMediaQuery } from "@/lib/use-media-query";
+import PatternWaves from "@/components/PatternWaves";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -161,32 +162,46 @@ function HorizontalTrack({
           onActiveChange(0);
         }}
       >
-        {/* Intro panel */}
+        {/* Intro panel — PatternWaves lives BEHIND the heading / intro copy only,
+            clipped to this panel so it never touches the project showcase. */}
         <div
-          className="flex h-full shrink-0 flex-col justify-center px-10 md:px-16"
+          className="relative flex h-full shrink-0 flex-col justify-center overflow-hidden px-10 md:px-16"
           style={{ width: `${INTRO_PANEL_VW}vw` }}
         >
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-8 bg-accent" />
-            <span className="font-body text-[12px] tracking-[0.2em] text-neutral-500 uppercase">
-              Selected Work
-            </span>
+          <div className="absolute inset-0" aria-hidden="true">
+            <PatternWaves
+              preset="silk"
+              color="#a22ad0"
+              backgroundColor="#08090b"
+              opacity={0.45}
+              fade="edges"
+              interactive={false}
+              className="h-full w-full"
+            />
           </div>
-          <h2 className="font-display display-tight text-[clamp(3.5rem,11vw,9rem)] font-semibold text-white lowercase">
-            work
-          </h2>
-          <p className="mt-6 max-w-xs font-body text-sm leading-relaxed text-neutral-400">
-            A selection of concept &amp; studio projects. Each one explores a
-            different idea — full case studies on request.
-          </p>
-          <div className="mt-8 flex items-center gap-2 font-body text-[11px] tracking-[0.2em] text-neutral-500 uppercase">
-            <span>Scroll to explore</span>
-            <motion.span
-              animate={{ x: [0, 6, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ArrowRight size={14} />
-            </motion.span>
+          <div className="relative z-10">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-accent" />
+              <span className="font-body text-[12px] tracking-[0.2em] text-neutral-500 uppercase">
+                Selected Work
+              </span>
+            </div>
+            <h2 className="font-display display-tight text-[clamp(3.5rem,11vw,9rem)] font-semibold text-white lowercase">
+              work
+            </h2>
+            <p className="mt-6 max-w-xs font-body text-sm leading-relaxed text-neutral-400">
+              A selection of concept &amp; studio projects. Each one explores a
+              different idea — full case studies on request.
+            </p>
+            <div className="mt-8 flex items-center gap-2 font-body text-[11px] tracking-[0.2em] text-neutral-500 uppercase">
+              <span>Scroll to explore</span>
+              <motion.span
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <ArrowRight size={14} />
+              </motion.span>
+            </div>
           </div>
         </div>
 
@@ -328,19 +343,33 @@ function WorkMobile() {
 
   return (
     <section id="work" className="relative bg-ink py-20 md:py-28">
-      <div className="px-6 md:px-10">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="h-px w-8 bg-accent" />
-          <span className="font-body text-[12px] tracking-[0.2em] text-neutral-500 uppercase">
-            Selected Work
-          </span>
+      {/* PatternWaves behind the mobile header block only — cards stay clean */}
+      <div className="relative overflow-hidden px-6 md:px-10">
+        <div className="absolute inset-0" aria-hidden="true">
+          <PatternWaves
+            preset="silk"
+            color="#a22ad0"
+            backgroundColor="#08090b"
+            opacity={0.35}
+            fade="edges"
+            interactive={false}
+            className="h-full w-full"
+          />
         </div>
-        <h2 className="font-display display-tight text-[clamp(3.5rem,16vw,6rem)] font-semibold text-white lowercase">
-          work
-        </h2>
-        <p className="mt-4 max-w-xs font-body text-sm leading-relaxed text-neutral-400">
-          Swipe through a selection of concept &amp; studio projects.
-        </p>
+        <div className="relative z-10">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-accent" />
+            <span className="font-body text-[12px] tracking-[0.2em] text-neutral-500 uppercase">
+              Selected Work
+            </span>
+          </div>
+          <h2 className="font-display display-tight text-[clamp(3.5rem,16vw,6rem)] font-semibold text-white lowercase">
+            work
+          </h2>
+          <p className="mt-4 max-w-xs font-body text-sm leading-relaxed text-neutral-400">
+            Swipe through a selection of concept &amp; studio projects.
+          </p>
+        </div>
       </div>
 
       <div

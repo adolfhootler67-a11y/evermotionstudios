@@ -10,8 +10,8 @@
   --color-ink-3: #101216;
   --color-elevated: #16181d;
   --color-hairline: rgba(255, 255, 255, 0.09);
-  --color-accent: #5b9dff;
-  --color-accent-soft: rgba(91, 157, 255, 0.14);
+  --color-accent: #a22ad0;
+  --color-accent-soft: rgba(162, 42, 208, 0.14);
 
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
@@ -64,8 +64,8 @@
   --ink-3: #101216;        /* panel */
   --elevated: #16181d;     /* cards / chips */
   --hairline: rgba(255, 255, 255, 0.09);
-  --accent: #5b9dff;       /* subtle electric blue */
-  --accent-soft: rgba(91, 157, 255, 0.14);
+  --accent: #a22ad0;       /* violet accent — matches GradientASCII palette */
+  --accent-soft: rgba(162, 42, 208, 0.14);
 
   --background: var(--ink);
   --foreground: #f4f5f7;
@@ -119,6 +119,15 @@
   }
 }
 
+/* ---------- Integral CF (Hero display) ---------- */
+@font-face {
+  font-family: 'Integral CF';
+  src: url('/assets/fonts/IntegralCF-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Typography helpers ---------- */
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
@@ -126,6 +135,11 @@
 }
 .font-body {
   font-family: var(--font-body), system-ui, sans-serif;
+}
+/* Integral CF — reserved for the hero wordmark + CRT 404 digits */
+.font-integral {
+  font-family: 'Integral CF', var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* Tight tracking for big display headings */
@@ -209,4 +223,64 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee { animation: none; }
+  .crt-flicker { animation: none; }
+  .crt-scanlines { animation: none; }
 }
+
+/* ---------- CRT (404 page) ---------- */
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+  background: #050607;
+}
+.crt-scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0px,
+    rgba(0, 0, 0, 0.55) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+.crt-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(to bottom, rgba(90, 34, 141, 0.06), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.5));
+}
+@keyframes crt-flicker-keyframes {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.86; }
+  9.5% { opacity: 1; }
+  41% { opacity: 0.94; }
+  42.5% { opacity: 1; }
+  74% { opacity: 0.82; }
+  75.5% { opacity: 1; }
+}
+.crt-flicker {
+  animation: crt-flicker-keyframes 4.2s linear infinite;
+}
+.crt-extruded {
+  color: #c9a0ec;
+  text-shadow:
+    0 1px 0 #6b1d8c,
+    0 2px 0 #5e1a7c,
+    0 3px 0 #51176b,
+    0 4px 0 #45145a,
+    0 5px 0 #391149,
+    0 6px 0 #2d0e39,
+    0 7px 0 #210a28,
+    0 8px 12px rgba(0, 0, 0, 0.85),
+    0 0 26px rgba(162, 42, 208, 0.5),
+    0 0 64px rgba(162, 42, 208, 0.28);
+}
+
+/* marker-1796738583 */

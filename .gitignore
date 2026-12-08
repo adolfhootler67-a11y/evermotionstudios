@@ -54,6 +54,7 @@ server.log
 /skills/
 
 # Sandbox / environment artifacts (not part of the website project)
+/tool-results/
 /db/
 /Caddyfile
 /download/

@@ -13,6 +13,7 @@ import { studio } from "@/lib/site-data";
 import { useScramble } from "@/lib/use-scramble";
 import { useIsTouch } from "@/lib/use-is-touch";
 import { Marquee } from "./marquee";
+import GradientASCII from "@/components/GradientASCII";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -51,25 +52,25 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col overflow-hidden"
     >
-      {/* Ambient blue glow */}
+      {/* GradientASCII — animated violet ASCII field, the hero's signature backdrop.
+          Pointer listeners are window-level, so content above never blocks them. */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <GradientASCII
+          colors={["#000000", "#703885", "#a22ad0", "#4a0c61"]}
+          shape="horizon"
+          characters=" =+xX0S8#@"
+          cellSize={18}
+          density={0.8}
+          className="h-full w-full"
+        />
+      </div>
+      {/* soft ink veil so headline contrast stays editorial-black */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[120vw] w-[120vw] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, rgba(91,157,255,0.16) 0%, rgba(91,157,255,0.05) 28%, rgba(8,9,11,0) 60%)",
-        }}
-      />
-      {/* faint grid lines */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 0%, transparent 75%)",
+            "radial-gradient(ellipse 75% 65% at 50% 50%, rgba(8,9,11,0.55) 0%, rgba(8,9,11,0.15) 60%, rgba(8,9,11,0) 100%)",
         }}
       />
 
@@ -114,12 +115,12 @@ export function Hero() {
           onMouseLeave={onTitleLeave}
           onMouseMove={onTitleMove}
         >
-          <h1 className="font-display display-tight cursor-default text-white">
+          <h1 className="font-integral display-tight cursor-default text-white">
             <motion.span
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.32, ease }}
-              className="block text-[clamp(3rem,13vw,11rem)] font-semibold"
+              className="block text-[clamp(2.5rem,11.5vw,10rem)] font-bold"
             >
               {line1}
             </motion.span>
@@ -127,7 +128,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.46, ease }}
-              className="block text-[clamp(3rem,13vw,11rem)] font-semibold"
+              className="block text-[clamp(2.5rem,11.5vw,10rem)] font-bold"
               style={{
                 WebkitTextStroke: "1.5px rgba(255,255,255,0.85)",
                 color: "transparent",

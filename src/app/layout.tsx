@@ -65,6 +65,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <link
+          rel="preload"
+          href="/assets/fonts/IntegralCF-Bold.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} font-body antialiased bg-ink text-foreground selection:bg-accent/30 selection:text-white`}
       >

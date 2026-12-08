@@ -20,10 +20,10 @@ function Glyph({ kind }: { kind?: MarqueeItem["icon"] }) {
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
           d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"
-          stroke="#5b9dff"
+          stroke="#a22ad0"
           strokeWidth="1.6"
         />
-        <circle cx="12" cy="10" r="2.4" fill="#5b9dff" />
+        <circle cx="12" cy="10" r="2.4" fill="#a22ad0" />
       </svg>
     );
   if (kind === "dot")

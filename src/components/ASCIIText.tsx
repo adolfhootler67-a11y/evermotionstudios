@@ -137,7 +137,7 @@ void main() {
   color = clamp(hueRotate(color, uHue), 0.0, 1.0) * uReady;
   if (uLight > 0.5) color = vec3(alpha) - color;
   fragColor = vec4(color, alpha);
-}`
+}`;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 

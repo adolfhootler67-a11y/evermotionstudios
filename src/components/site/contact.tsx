@@ -4,13 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Loader2, Check } from "lucide-react";
 import { toast } from "sonner";
 import { studio, serviceOptions, FORMSPREE_ENDPOINT } from "@/lib/site-data";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { Reveal } from "./reveal";
+import PatternWaves from "@/components/PatternWaves";
+import ASCIIText from "@/components/ASCIIText";
 
 export function Contact() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [status, setStatus] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const doneTimer = useRef<number | null>(null);
+  // Narrow viewports get a gentler tilt and finer ASCII cells so the heading
+  // stays crisp and legible on small screens.
+  const isCompact = useMediaQuery("(max-width: 767px)");
 
   // Return the button to its normal state a few seconds after success so
   // the form stays usable for another inquiry.
@@ -104,14 +110,27 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative px-6 py-24 md:px-10 md:py-36">
-      {/* glow */}
+    <section id="contact" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-36">
+      {/* PatternWaves — full-section animated backdrop behind all Contact content.
+          Pointer listeners are window-level and never intercept the form. */}
+      <div className="absolute inset-0" aria-hidden="true">
+        <PatternWaves
+          preset="silk"
+          color="#a22ad0"
+          backgroundColor="#08090b"
+          opacity={0.4}
+          fade="edges"
+          interactive={true}
+          className="h-full w-full"
+        />
+      </div>
+      {/* soft veil keeps text/form contrast pristine above the waves */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 50% 100%, rgba(91,157,255,0.10), transparent 70%)",
+            "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(8,9,11,0.6) 0%, rgba(8,9,11,0.25) 55%, rgba(8,9,11,0) 100%)",
         }}
       />
 
@@ -123,10 +142,45 @@ export function Contact() {
           </span>
         </Reveal>
 
+        {/* LET'S TALK — React Bits ASCII Text effect (replaces TextPressure, which
+            would conflict when stacked with the ASCII renderer). The wrapper is the
+            positioned slot the absolute ASCIIText canvas fills. */}
         <Reveal delay={0.05}>
-          <h2 className="mt-5 font-display display-tight text-[clamp(3rem,11vw,9rem)] font-semibold text-white lowercase">
-            let&apos;s talk
-          </h2>
+          {/* Local vignette quietly dims the PatternWaves streaks behind the
+              heading so the ASCII glyphs keep contrast, plus a soft purple
+              halo (drop-shadow) that outlines the letterforms in the
+              palette's darker zones. */}
+          <div className="relative mt-5 h-[clamp(4.5rem,11vw,9rem)] w-full">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-16 -inset-y-24"
+              style={{
+                background:
+                  "radial-gradient(ellipse 62% 72% at 50% 50%, rgba(8,9,11,0.88) 0%, rgba(8,9,11,0.4) 55%, rgba(8,9,11,0) 82%)",
+              }}
+            />
+            <div
+              style={{ filter: "drop-shadow(0 0 10px rgba(162,42,208,0.5))" }}
+              className="absolute inset-0"
+            >
+              <ASCIIText
+                text="LET'S TALK"
+                colors={["#a22ad0", "#4a0c61", "#703885"]}
+                fontFamily="'Space Grotesk', ui-monospace, monospace"
+                fontUrl="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+                fontWeight={700}
+                textColor="#fdf9f3"
+                blocks={0.08}
+                autoScale
+                textScale={1}
+                asciiFontSize={isCompact ? 7 : 8}
+                tilt={isCompact ? 0 : 0.35}
+                hueShift={0}
+                chroma={0.15}
+                scramble={0.65}
+              />
+            </div>
+          </div>
         </Reveal>
 
         <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-12">
