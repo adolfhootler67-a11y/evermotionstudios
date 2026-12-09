@@ -24,26 +24,26 @@ const SITE_URL = "https://evermotionstudios.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "EverMotion Studios — We build digital experiences beyond ordinary",
-    template: "%s — EverMotion Studios",
+    default: "EverMotion Studios | Web Design & Development",
+    template: "%s | EverMotion Studios",
   },
   description:
-    "EverMotion Studios is a web design and development studio crafting modern, visually impressive and functional digital experiences for businesses. Websites from $290.",
+    "EverMotion Studios creates modern, responsive websites for businesses through professional web design and custom development. Websites from $290.",
   keywords: [
+    "EverMotion Studios",
     "web design",
+    "website design",
     "web development",
+    "custom websites",
     "responsive websites",
     "website management",
-    "EverMotion Studios",
-    "creative studio",
-    "digital experiences",
   ],
   authors: [{ name: "EverMotion Studios" }],
   creator: "EverMotion Studios",
   openGraph: {
-    title: "EverMotion Studios — We build digital experiences beyond ordinary",
+    title: "EverMotion Studios | Web Design & Development",
     description:
-      "Creative web design and development for businesses looking to establish a stronger digital presence.",
+      "Modern website design and development for businesses. Build a stronger online presence with EverMotion Studios.",
     url: SITE_URL,
     siteName: "EverMotion Studios",
     type: "website",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EverMotion Studios",
+    title: "EverMotion Studios | Web Design & Development",
     description:
-      "We build digital experiences beyond ordinary. Creative web design and development.",
+      "Modern website design and development for businesses.",
   },
   robots: { index: true, follow: true },
 };
