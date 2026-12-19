@@ -39,7 +39,11 @@ export const metadata: Metadata = {
     "website management",
   ],
   authors: [{ name: "EverMotion Studios" }],
-  creator: "EverMotion Studios",
+  creator: "EverMotion Studios",  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     title: "EverMotion Studios | Web Design & Development",
     description:
