@@ -7,6 +7,7 @@ export type Project = {
   image: string;
   accent: string;
   description: string;
+  demoUrl?: string;
 };
 
 /**
@@ -72,6 +73,7 @@ export const projects: Project[] = [
     accent: "#c9a27a",
     description:
       "A premium automotive detailing website designed to showcase professional car care services with a sleek visual identity and modern user experience.",
+    demoUrl: "https://pamdtxx.netlify.app/",
   },
 ];
 
