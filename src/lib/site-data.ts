@@ -1,3 +1,4 @@
+
 export type Project = {
   slug: string;
   title: string;
@@ -10,8 +11,6 @@ export type Project = {
 
 /**
  * EverMotion Studios showcase projects.
- * These are clearly placeholder / concept projects until real client work is
- * available — they exist to demonstrate the studio's presentation style.
  */
 export const projects: Project[] = [
   {
@@ -63,6 +62,16 @@ export const projects: Project[] = [
     accent: "#9db4ff",
     description:
       "Bold digital identity and agency showcase combining dark-mode aesthetics with fluid micro-interactions and a streamlined client inquiry process.",
+  },
+  {
+    slug: "pamdtx",
+    title: "PAM DTX",
+    category: "Auto Detailing · Automotive",
+    year: "2026",
+    image: "/projects/pamdtx.png",
+    accent: "#c9a27a",
+    description:
+      "A premium automotive detailing website designed to showcase professional car care services with a sleek visual identity and modern user experience.",
   },
 ];
 
