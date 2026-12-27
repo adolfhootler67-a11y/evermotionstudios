@@ -99,3 +99,5 @@ export default function RootLayout({
         </LenisProvider>
       </body>
     </html>
+  );
+}
